@@ -77,7 +77,7 @@ async function main(){
           const box=page.locator(scroll||'html')
           if(scroll)await box.hover()
           else await page.mouse.move(width/2,height/2)
-          const pos=()=>box.evaluate(el=>el.scrollTop)
+          const pos=()=>scroll?box.evaluate(el=>el.scrollTop):page.evaluate(()=>document.scrollingElement.scrollTop)
           const start=await pos(),before=await measure()
           await page.mouse.wheel(0,height)
           await page.waitForTimeout(650)
